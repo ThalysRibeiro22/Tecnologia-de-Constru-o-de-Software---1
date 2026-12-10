@@ -212,6 +212,21 @@ async function testarBancoEntregueEInterface() {
   assert.strictEqual(resposta.body.dados.length, 4);
   resposta = await request("GET", "/"); status(resposta, 200);
   assert(resposta.body.includes("<!DOCTYPE html>") || resposta.body.includes("<html"), "a página existente deve continuar sendo servida");
+  const buildReact = path.join(raiz, "frontend", "dist", "index.html");
+  if (fs.existsSync(buildReact)) {
+    assert(resposta.body.includes("MadeiraFlow | Gestão de marcenaria"), "o servidor deve entregar o HTML do build React");
+    const bundle = resposta.body.match(/src="([^"]+\.js)"/);
+    const estilo = resposta.body.match(/href="([^"]+\.css)"/);
+    assert(bundle && estilo, "o HTML de produção deve apontar para os assets do build");
+    const js = await request("GET", bundle[1]); status(js, 200);
+    assert(String(js.headers["content-type"]).includes("javascript"), "o bundle deve ser servido com tipo JavaScript");
+    const css = await request("GET", estilo[1]); status(css, 200);
+    assert(String(css.headers["content-type"]).includes("text/css"), "o estilo deve ser servido como CSS");
+    assert(css.body.includes("width<=620px"), "o CSS de produção deve conter regras responsivas para smartphone");
+    assert(css.body.includes("width<=900px"), "o CSS de produção deve conter regras responsivas para tablet");
+    const tela = await request("GET", "/projetos/projeto-inexistente"); status(tela, 200);
+    assert(tela.body.includes("MadeiraFlow | Gestão de marcenaria"), "rotas de tela devem usar o fallback SPA");
+  }
   await parar();
 }
 

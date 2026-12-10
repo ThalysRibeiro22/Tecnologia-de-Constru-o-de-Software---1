@@ -30,7 +30,7 @@
       "status": "producao",
       "statusLabel": "Em produção",
       "dataCriacao": "12/08/2026",
-      "link": "projeto-armario-sala.html"
+      "link": ""
     },
     {
       "id": "projeto-cozinha",
@@ -42,7 +42,7 @@
       "status": "orcamento",
       "statusLabel": "Orçamento pendente",
       "dataCriacao": "20/08/2026",
-      "link": "projeto-cozinha.html"
+      "link": ""
     },
     {
       "id": "projeto-guarda-roupa",
@@ -54,7 +54,7 @@
       "status": "aprovado",
       "statusLabel": "Aprovado",
       "dataCriacao": "25/08/2026",
-      "link": "projeto-guarda-roupa.html"
+      "link": ""
     },
     {
       "id": "projeto-escrivaninha",
@@ -66,7 +66,7 @@
       "status": "entregue",
       "statusLabel": "Entregue",
       "dataCriacao": "02/07/2026",
-      "link": "projeto-escrivaninha.html"
+      "link": ""
     }
   ]
 }
