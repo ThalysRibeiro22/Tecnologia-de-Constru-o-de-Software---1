@@ -1,5 +1,9 @@
-# Arquivo gerado automaticamente pelo servidor na primeira execução
-# (cópia de servidor/dados.inicial.json que recebe os cadastros feitos)
-servidor/dados.json
-
+# Dependências instaladas localmente
 node_modules/
+
+# SQLite mantém o arquivo .sqlite versionado com os dados iniciais; ignore apenas os sidecars temporários.
+servidor/*.sqlite-wal
+servidor/*.sqlite-shm
+
+# Arquivo JSON antigo da Etapa 06; pode ser importado uma vez na inicialização.
+servidor/dados.json
