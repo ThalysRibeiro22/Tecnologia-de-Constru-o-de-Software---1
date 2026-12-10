@@ -7,7 +7,7 @@
 
 import { listarClientes, cadastrarCliente } from "../services/clienteService.js";
 import { listarProjetos } from "../services/projetoService.js";
-import { validarNome, validarTelefone, validarEmail } from "../utils/validacao.js";
+import { validarNome, validarTelefone, validarEmail, formatarTelefone } from "../utils/validacao.js";
 import {
   obterAreaDeEstado,
   mostrarCarregando,
@@ -68,6 +68,16 @@ export function iniciarClientes() {
       lista.removeAttribute("aria-busy");
     }
   }
+
+  campoTelefone.setAttribute("maxlength", "15");
+  campoTelefone.setAttribute("inputmode", "numeric");
+  campoTelefone.addEventListener("input", function (evento) {
+    const anterior = campoTelefone.dataset.anterior || "";
+    const atual = campoTelefone.value;
+    const soApagouSimbolo = atual.length < anterior.length && atual.replace(/\D/g, "") === anterior.replace(/\D/g, "");
+    campoTelefone.value = formatarTelefone(soApagouSimbolo ? atual.replace(/\D/g, "").slice(0, -1) : atual);
+    campoTelefone.dataset.anterior = campoTelefone.value;
+  });
 
   function validarFormulario() {
     const erroNome = validarNome(campoNome.value);
